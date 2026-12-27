@@ -1,0 +1,60 @@
+# Cấu hình báo thức webcam. Chép file này thành config.toml rồi sửa, hoặc mở MoCaiDat.bat.
+# Copy to config.toml (git-ignored: it holds your private ntfy topic / bot token).
+
+[schedule]
+# Giờ bắt đầu kiểm tra (24h). Script mở sớm hơn thì chờ tới giờ này.
+alarm_time = "07:00"
+# Bao lâu nhìn qua camera một lần (giây).
+check_every_seconds = 10
+# Còn thấy bạn thì cứ bao nhiêu phút nhắc lại một lần.
+repeat_every_minutes = 2
+# Không thấy bạn liên tục bao nhiêu phút thì coi là đã ra khỏi phòng.
+left_room_after_minutes = 3
+# Sau bao nhiêu phút kể từ giờ báo thức thì tự dừng.
+give_up_after_minutes = 90
+
+[camera]
+index = 0                 # 0 là webcam mặc định, có nhiều cam thì thử 1, 2...
+min_confidence = 0.35     # độ chắc chắn tối thiểu để tính là "có người"
+# Ảnh tối hơn mức này (0-255) thì coi như "không nhìn rõ" và vẫn báo thức cho chắc.
+dark_threshold = 25
+# Vùng giường [x1, y1, x2, y2] từ 0 đến 1. Để trống [] thì chỉ xét có người trong phòng hay không.
+bed_region = []
+
+[voice]
+# Một phần tên loa (xem bằng: python alarm.py --list-audio). Để trống = loa mặc định của Windows.
+output_device = ""
+# Các câu nhắc, dùng lần lượt. {time} sẽ thành "7 giờ" hoặc "7 giờ 15".
+messages = [
+  "Mau dậy đi, {time} rồi! Mau dậy đi, {time} rồi! Mau dậy đi, {time} rồi!",
+  "Dậy thôi, sắp trễ giờ rồi đấy! Dậy thôi, sắp trễ giờ rồi đấy!",
+]
+# Câu nhắc khi bạn đã rời giường nhưng vẫn còn trong phòng (chỉ dùng khi có bed_region).
+up_messages = [
+  "Dậy rồi thì ra khỏi phòng luôn đi!",
+  "Đừng nằm lại nữa, ra ngoài thôi!",
+]
+# Câu đọc khi có người gọi bạn dậy từ xa (alarm.py --wake).
+wake_message = "Dậy đi! Có người đang gọi bạn dậy nè!"
+# edge-tts (cần mạng): vi-VN-HoaiMyNeural (nữ), vi-VN-NamMinhNeural (nam).
+# VieNeu (chạy trên CPU, không cần mạng): tên giọng có sẵn như "Minh Triết", hoặc đường dẫn file mẫu .wav để clone.
+tts_voice = "vi-VN-HoaiMyNeural"
+# python.exe của môi trường đã cài vieneu. Để trống = môi trường đang chạy alarm.py.
+vieneu_python = ""
+# File mp3/wav thu sẵn, phát y nguyên mỗi lần reo (khi đó không đọc được giờ).
+custom_voice_file = ""
+# Phát giọng nói ra loa PC.
+play_on_pc = true
+
+[ntfy]
+enabled = false
+server = "https://ntfy.sh"
+# Đặt tên khó đoán. Ai biết tên này đều đọc được thông báo của bạn.
+topic = ""
+priority = 5              # 5 = khẩn cấp, kêu to nhất
+attach_voice = true       # đính kèm file mp3 giọng nói
+
+[telegram]
+enabled = false
+bot_token = ""
+chat_id = ""

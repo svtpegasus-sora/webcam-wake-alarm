@@ -1,0 +1,12 @@
+# private: ntfy topic, bot token, when you sleep, voices
+config.toml
+*.log
+voice_cache/
+*.wav
+*.mp3
+
+# downloaded / generated
+*.pt
+.venv/
+__pycache__/
+.pytest_cache/

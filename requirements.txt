@@ -1,0 +1,6 @@
+ultralytics>=8.3      # YOLO11 person detector (pulls in torch + opencv-python)
+opencv-python>=4.9
+edge-tts>=7.0         # Vietnamese text-to-speech
+requests>=2.31
+pygame>=2.5           # plays the voice on the PC speakers
+# vieneu              # optional: offline Vietnamese voices on the CPU
